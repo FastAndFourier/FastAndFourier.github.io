@@ -1,0 +1,26 @@
+{% comment %}
+  One publication in the year-grouped list: citation line + buttons.
+  Front matter fields used:
+    authors  - e.g. "Simon, L., & Chetouani, M." (your name is bolded automatically)
+    title, date, venue
+    excerpt  - shown when the "Abstract" button is clicked
+    paperurl - official published version  -> "Paper" button
+    arxiv    - preprint (arXiv etc.)        -> "Preprint" button
+    codeurl  - code repository              -> "Code" button
+{% endcomment %}
+{% assign pub = include.pub %}
+{% assign me = site.publication_self | default: "Simon, L." %}
+{% assign me_bold = "<strong>" | append: me | append: "</strong>" %}
+<div class="pub-entry">
+  <p class="pub-citation">
+    {% if pub.authors %}{{ pub.authors | replace: me, me_bold }} {% endif %}({{ pub.date | date: "%Y" }}).
+    {{ pub.title }}.{% if pub.venue %} <em>{{ pub.venue }}</em>.{% endif %}
+  </p>
+  <div class="pub-buttons">
+    {% if pub.excerpt %}<button type="button" class="pub-btn pub-abstract-toggle" aria-expanded="false">Abstract</button>{% endif %}
+    {% if pub.paperurl %}<a class="pub-btn" href="{{ pub.paperurl }}">Paper</a>{% endif %}
+    {% if pub.arxiv %}<a class="pub-btn" href="{{ pub.arxiv }}">Preprint</a>{% endif %}
+    {% if pub.codeurl %}<a class="pub-btn" href="{{ pub.codeurl }}">Code</a>{% endif %}
+  </div>
+  {% if pub.excerpt %}<div class="pub-abstract" hidden>{{ pub.excerpt | strip_html }}</div>{% endif %}
+</div>
